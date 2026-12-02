@@ -1,0 +1,17 @@
+:root { --bg:#0B1A2E; --panel:#13243B; --text:#E8EEF6; --muted:#9FB0C6; --accent:#FFD60A; --line:#24385A; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:720px; margin:0 auto; padding:56px 24px 80px; }
+header { display:flex; align-items:center; gap:14px; margin-bottom:40px; }
+.mark { width:44px; height:44px; border-radius:10px; background:var(--accent); color:#0B1A2E; font-weight:800; display:grid; place-items:center; letter-spacing:-.5px; }
+header a { color:var(--text); text-decoration:none; font-weight:700; font-size:20px; }
+h1 { font-size:34px; line-height:1.2; margin:0 0 12px; }
+h2 { font-size:20px; margin:36px 0 8px; }
+p, li { color:var(--muted); } strong { color:var(--text); }
+a { color:var(--accent); }
+.updated { font-size:14px; color:var(--muted); }
+nav.foot { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; display:flex; gap:20px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; margin:20px 0; }
+code, textarea { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+textarea { width:100%; min-height:110px; background:#081322; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:12px; font-size:13px; }
+button { background:var(--accent); color:#0B1A2E; border:0; border-radius:8px; padding:10px 18px; font-weight:700; font-size:15px; cursor:pointer; margin-top:10px; }

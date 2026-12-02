@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign-in complete: BriefWorldView</title><link rel="stylesheet" href="../style.css"></head><body><main><header><div class="mark">BWV</div><a href="../">BriefWorldView</a></header>
+<h1 id="title">Sign-in complete</h1>
+<div class="card">
+<p id="msg">Copy the address below and paste it into the terminal where <code>pipeline.auth_tiktok</code> is waiting.</p>
+<textarea id="url" readonly></textarea>
+<button id="copy">Copy</button>
+</div>
+<p>This page only displays the code TikTok returned. Nothing is sent or stored.</p>
+<script>
+  const box = document.getElementById("url"), q = new URLSearchParams(location.search);
+  box.value = location.href;
+  if (q.get("error")) {
+    document.getElementById("title").textContent = "Sign-in was not completed";
+    document.getElementById("msg").textContent = "TikTok returned: " + (q.get("error_description") || q.get("error"));
+  } else if (!q.get("code")) {
+    document.getElementById("title").textContent = "TikTok sign-in return page";
+    document.getElementById("msg").textContent = "After you approve BWV on TikTok, you'll land here with a code to copy.";
+  }
+  document.getElementById("copy").onclick = () => { box.select(); navigator.clipboard.writeText(box.value); };
+</script>
+<nav class="foot"><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a></nav></main></body></html>
